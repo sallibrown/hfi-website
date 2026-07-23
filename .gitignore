@@ -1,0 +1,60 @@
+# =========================
+# Frontend (Next.js)
+# =========================
+
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env
+frontend/.env.local
+
+# If your frontend folder is named web instead
+web/node_modules/
+web/.next/
+web/out/
+web/.env
+web/.env.local
+
+
+# =========================
+# Backend (Spring Boot)
+# =========================
+
+backend/target/
+backend/.mvn/
+backend/*.log
+
+# Maven generated files
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+
+# =========================
+# Environment Variables
+# =========================
+
+.env
+.env.*
+!.env.example
+
+
+# =========================
+# Database / Secrets
+# =========================
+
+application-local.properties
+application-dev.properties
+application-prod.properties
+
+
+# =========================
+# IDE / OS
+# =========================
+
+.DS_Store
+Thumbs.db
+
+.idea/
+.vscode/
+*.iml

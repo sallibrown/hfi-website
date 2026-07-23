@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: hfi_db
+      POSTGRES_USER: hfi_user
+      POSTGRES_PASSWORD: hfi_password
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DATABASE_URL: jdbc:postgresql://db:5432/hfi_db
+      DATABASE_USERNAME: hfi_user
+      DATABASE_PASSWORD: hfi_password
+      JWT_SECRET: change-this-secret-in-production-must-be-at-least-256-bits-long-xxxxxx
+      JWT_ACCESS_EXP_MS: 3600000
+      JWT_REFRESH_EXP_MS: 2592000000
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+volumes:
+  db_data:
