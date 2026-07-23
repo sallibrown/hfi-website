@@ -125,3 +125,4 @@ The site starts on `http://localhost:3000`.
    with `// TODO` in the relevant controllers/services; `spring-boot-starter-mail` is already a dependency.
 4. **Phase 2 modules** — Youth Community (quizzes/certificates/forums), AI Health Assistant, Media Centre, and
    Impact Dashboard have database tables ready (`V2__phase2_phase3_schema.sql`) but no entities/endpoints yet.
+# hfi-website
